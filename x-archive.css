@@ -38,3 +38,14 @@
   .archive-card-summary { padding-left: 0; }
   .archive-reading { padding: 0 24px 20px 0; }
 }
+
+/* Public edition typography and controls. */
+.editorial-site .archive-heading { padding-top: 40px; border-bottom: 2px solid var(--primary); }
+.editorial-site .archive-heading p,
+.editorial-site :is(#archive-count, .archive-meta, #archive-more) { font-family: var(--ui); }
+.editorial-site .archive-tag { border: 1px solid var(--line); border-radius: var(--radius); }
+.editorial-site .archive-card-summary { padding-inline-start: 12px; }
+.editorial-site .archive-reading { padding-inline-start: 12px; }
+.editorial-site .archive-card[open] { background: var(--surface); }
+.editorial-site #archive-more { background: var(--surface); }
+

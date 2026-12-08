@@ -225,20 +225,40 @@ function initHome(catalog, contentIndex, editorial, featured) {
   let featuredOnly = false;
 
   const featuredArticles = Object.keys(featured).map((id) => articles.find((article) => article.id === id)).filter(Boolean);
+  const coverArticles = featuredArticles.slice(0, 2);
   const featuredSection = $("#featured");
-  if (featuredArticles.length) {
+  if (coverArticles.length) {
     featuredSection.hidden = false;
     const track = $("#featuredTrack");
-    track.innerHTML = featuredArticles.map((article, index) =>
-      '<article class="featured-card"><a class="featured-cover" href="' + articleUrl(article) + '">' +
+    track.innerHTML = coverArticles.map((article, index) =>
+      '<article class="featured-card"><a class="featured-cover" href="' + articleUrl(article) + '" aria-label="' +
+      escapeHtml(article.zhTitle || article.title) + '">' +
       '<img src="' + coverUrl(article) + '" alt="" loading="' + (index === 0 ? 'eager' : 'lazy') + '" width="1200" height="675"></a>' +
       '<div class="featured-copy"><time class="featured-number" datetime="' + escapeHtml(article.date || '') + '">' + escapeHtml(article.date || '') + '</time>' +
       '<h3><a href="' + articleUrl(article) + '">' + escapeHtml(article.zhTitle || article.title) + '</a></h3>' +
       '<p class="featured-summary">' + escapeHtml(editorial[article.id]?.summary || '') + '</p>' +
       '<a class="featured-read" href="' + articleUrl(article) + '">阅读文章 <span aria-hidden="true">→</span></a></div></article>'
     ).join("");
-    setupCarousel(track, featuredArticles.length, $("#featuredPosition"),
-      $("#featuredPrev"), $("#featuredNext"), $("#featuredToggle"));
+    $(".featured-actions", featuredSection).hidden = coverArticles.length < 2;
+    if (coverArticles.length > 1) {
+      setupCarousel(track, coverArticles.length, $("#featuredPosition"),
+        $("#featuredPrev"), $("#featuredNext"), $("#featuredToggle"));
+    }
+  }
+
+  const otherFeatured = featuredArticles.slice(coverArticles.length);
+  const frontStories = otherFeatured.length ? otherFeatured.slice(0, 3) :
+    articles.filter((article) => !coverArticles.includes(article)).slice(0, 3);
+  if (frontStories.length) {
+    $("#frontStories").hidden = false;
+    $("#featuredFilter").hidden = !featuredArticles.length;
+    $("#frontStoriesTitle").textContent = otherFeatured.length ? "精选文章" : "最新文章";
+    $("#frontStoriesList").innerHTML = frontStories.map((article, index) =>
+      '<article class="front-story"><h3><a href="' + articleUrl(article) + '">' +
+      (index === 0 ? '<img class="front-story-cover" src="' + coverUrl(article) + '" alt="" width="1200" height="675">' : '') +
+      escapeHtml(article.zhTitle || article.title) + '</a></h3><div class="front-story-meta">' +
+      escapeHtml([article.topics?.[0], article.date].filter(Boolean).join(" · ")) + '</div></article>'
+    ).join("");
   }
 
   const topics = [...new Set(articles.flatMap((article) => article.topics || []))];
@@ -246,6 +266,12 @@ function initHome(catalog, contentIndex, editorial, featured) {
   tagBar.innerHTML = ['<button type="button" data-topic="" aria-pressed="true">全部</button>',
     ...(articles.some((article) => featured[article.id]) ? ['<button type="button" data-featured="true" aria-pressed="false">重点推荐</button>'] : []),
     ...topics.map((topic) => '<button type="button" data-topic="' + escapeHtml(topic) + '" aria-pressed="false">' + escapeHtml(topic) + '</button>')].join("");
+  if (topics.length) {
+    $("#frontTopics").hidden = false;
+    $("#frontTopicLinks").innerHTML = topics.map((topic) =>
+      '<button type="button" data-topic="' + escapeHtml(topic) + '">' + escapeHtml(topic) + '</button>'
+    ).join("");
+  }
   yearSelect.innerHTML = '<option value="">全部年份</option>' + years.map((year) => '<option value="' + escapeHtml(year) + '">' + escapeHtml(year) + ' 年</option>').join("");
 
   function render() {
@@ -264,7 +290,7 @@ function initHome(catalog, contentIndex, editorial, featured) {
       '" aria-label="' + escapeHtml((contentIndex.media || {})[article.id]?.videoId ? '查看视频：' : '阅读：') + escapeHtml(article.zhTitle || article.title) + '">' +
       '<img src="' + coverUrl(article) + '" alt="" loading="lazy" width="1200" height="675"></a>' +
       '<div class="card-copy"><div class="card-meta"><time datetime="' + escapeHtml(article.date || "") + '">' + escapeHtml(article.date || "") + '</time>' +
-      (featured[article.id] ? '<span class="featured-label">★ 重点推荐</span>' : '') + '</div>' +
+      (featured[article.id] ? '<span class="featured-label">重点推荐</span>' : '') + '</div>' +
       '<h3><a href="' + articleUrl(article) + '">' + escapeHtml(article.zhTitle || article.title) + '</a></h3>' +
       '<p class="card-summary">' + escapeHtml(editorial[article.id]?.summary || "") + '</p>' +
       '<div class="card-bottom"><div class="card-topics">' + (article.topics || []).map((topic) => '<span>' + escapeHtml(topic) + '</span>').join("") +
@@ -282,11 +308,20 @@ function initHome(catalog, contentIndex, editorial, featured) {
     tagBar.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
     render();
   });
-  $("#featuredFilter")?.addEventListener("click", () => {
-    const button = tagBar.querySelector('button[data-featured="true"]');
-    button?.click();
-    $("#articles").scrollIntoView({ behavior: "smooth", block: "start" });
+  function showFilteredArticles(button) {
+    if (!button) return;
+    button.click();
     input.focus({ preventScroll: true });
+    $("#articles").scrollIntoView({ block: "start" });
+  }
+  $("#featuredFilter").addEventListener("click", () => {
+    showFilteredArticles(tagBar.querySelector('button[data-featured="true"]'));
+  });
+  $("#frontTopicLinks")?.addEventListener("click", (event) => {
+    const shortcut = event.target.closest("button[data-topic]");
+    if (!shortcut) return;
+    const button = [...tagBar.querySelectorAll("button[data-topic]")].find((item) => item.dataset.topic === shortcut.dataset.topic);
+    showFilteredArticles(button);
   });
   render();
 }
@@ -461,15 +496,16 @@ async function initArticle(catalog, contentIndex, editorial, featured, guides) {
   if (feeds.podcast && media.audioUrl) sources.push(sourceRow("播客 RSS", feeds.podcast, "The Koe Cast 节目源"));
   if (feeds.articles) sources.push(sourceRow("文章 RSS", feeds.articles, "Dan Koe 文章源"));
   if (media.chapterSourceUrl) sources.push(sourceRow("章节时间", media.chapterSourceUrl, "播客章节来源"));
-  document.title = (article.zhTitle || article.title) + " · Dan Koe 中文阅读";
+  document.title = (article.zhTitle || article.title) + " · Dan Koe 中文读本";
   $("#readerContent").innerHTML =
     '<article class="reader-grid"><header class="article-head"><p class="eyebrow">DAN KOE · ' + escapeHtml(article.date || "") +
-    (featured[id] ? ' · ★ 重点推荐' : '') + '</p>' +
-    '<img class="article-head-cover" src="' + coverUrl(article) + '" alt="Dan Koe 原文封面" width="1200" height="675">' +
+    (featured[id] ? ' · 重点推荐' : '') + '</p>' +
     '<h1>' + escapeHtml(article.zhTitle || article.title) + '</h1>' +
     '<p class="original-title" lang="en">' + escapeHtml(article.title) + '</p>' +
     '<p class="article-summary">' + escapeHtml(summary) + '</p>' +
-    (hasMedia ? '<a class="listen-link" href="#listen">' + (media.videoId ? '看视频 / 听音频' : '收听音频') + ' <span aria-hidden="true">↗</span></a>' : '') + '</header>' +
+    (hasMedia ? '<a class="listen-link" href="#listen">' + (media.videoId ? '看视频 / 听音频' : '收听音频') + ' <span aria-hidden="true">↗</span></a>' : '') +
+    '<img class="article-head-cover" src="' + coverUrl(article) + '" alt="Dan Koe 原文封面" width="1200" height="675">' +
+    '</header>' +
     (guide ? '<section class="reader-guide" aria-labelledby="guideTitle"><div class="guide-heading"><h2 id="guideTitle">先读这篇</h2><div class="guide-actions"><span id="guidePosition">01 / ' + String(guide.cards.length).padStart(2, '0') + '</span><button id="guideToggle" class="carousel-toggle" type="button" aria-label="暂停自动轮播" title="暂停自动轮播">Ⅱ</button><button id="guidePrev" type="button" aria-label="上一个要点">←</button><button id="guideNext" type="button" aria-label="下一个要点">→</button></div></div><div id="guideTrack" class="guide-track" aria-label="文章要点">' +
       guide.cards.map((card, index) => '<article class="guide-card"><span class="guide-number">要点 ' + String(index + 1).padStart(2, '0') + '</span><h3>' + escapeHtml(card.title) + '</h3><p>' + escapeHtml(card.text) + '</p><a href="#section-zh-' + Number(card.heading) + '">读这一节 <span aria-hidden="true">→</span></a></article>').join('') + '</div></section>' : '') +
     (hasMedia ? '<details id="listen" class="media-drawer"><summary>' + (media.videoId ? '观看与收听' : '收听音频') + '<span>播放器 <span aria-hidden="true">↓</span></span></summary><div id="readerMedia" class="reader-media"></div></details>' : '') +

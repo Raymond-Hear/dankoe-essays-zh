@@ -19,7 +19,8 @@
       button.setAttribute("aria-label", dark ? "切换到日间模式" : "切换到夜间模式");
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "切换到日间模式" : "切换到夜间模式";
-      button.querySelector(".theme-symbol").textContent = dark ? "☀" : "☾";
+      const symbol = button.querySelector(".theme-symbol");
+      if (!symbol.querySelector("svg")) symbol.textContent = dark ? "☀" : "☾";
       button.querySelector(".theme-text").textContent = dark ? "日间" : "夜间";
     });
   }
