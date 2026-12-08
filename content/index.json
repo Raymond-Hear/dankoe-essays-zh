@@ -62,7 +62,10 @@
     "dcb69f80fe71",
     "82f5799e8c37",
     "61583fe45d58",
-    "0d100632b454"
+    "0d100632b454",
+    "219c50925a3f",
+    "98ffa403a2be",
+    "ba72798100d6"
   ],
   "feeds": {
     "articles": "https://letters.thedankoe.com/feed",
@@ -303,6 +306,15 @@
       "podcastEpisodeTitle": "12 Rules To Change Your Life In 12 Months",
       "videoId": "IajTL2RCJ_k",
       "videoTitle": "12 Rules To Change Your Life In 12 Months"
+    },
+    "0d100632b454": {
+      "videoId": "zdshL1IcetU",
+      "videoTitle": "The Most Lucrative AI Business To Start In 2027 (Complete Guide)"
+    },
+    "98ffa403a2be": {
+      "audioUrl": "https://traffic.megaphone.fm/APO5520291821.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Most-Important-Skill-To-Learn-In-The-Next-10-Years-e3cldme",
+      "podcastEpisodeTitle": "The Most Important Skill To Learn In The Next 10 Years"
     }
   },
   "releases": {
@@ -368,6 +380,9 @@
     "dcb69f80fe71": "20261022T025817Z-d3e68824",
     "82f5799e8c37": "20261022T025842Z-8a3fcb43",
     "61583fe45d58": "20261022T030006Z-3b493ce4",
-    "0d100632b454": "20261113T032441Z-5c9364e7"
+    "0d100632b454": "20261113T032441Z-5c9364e7",
+    "219c50925a3f": "20261208T075953Z-d7f2ef0a",
+    "98ffa403a2be": "20261208T080217Z-0e7570ee",
+    "ba72798100d6": "20261208T081108Z-12196b4d"
   }
 }

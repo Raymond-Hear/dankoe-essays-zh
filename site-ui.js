@@ -40,8 +40,21 @@
     if (statsSlots.length) {
       fetch("data/catalog.json")
         .then((response) => (response.ok ? response.json() : null))
-        .then((catalog) => {
-          const stats = catalog && catalog.stats;
+        .then(async (catalog) => {
+          if (!catalog) return;
+          let stats = catalog.stats;
+          if (!stats) {
+            const response = await fetch("content/index.json");
+            if (!response.ok) return;
+            const published = new Set((await response.json()).published);
+            const articles = catalog.articles.filter((article) => article.access === "public");
+            stats = {
+              publicTotal: articles.filter((article) => !article.duplicateOf).length,
+              translated: articles.filter((article) => published.has(article.id)
+                && !published.has(article.duplicateOf)).length,
+              since: articles.map((article) => article.date?.slice(0, 4)).filter(Boolean).sort()[0],
+            };
+          }
           if (!stats) return;
           const text = [
             stats.publicTotal ? stats.publicTotal + " 篇公开长文" : "",
@@ -53,12 +66,29 @@
         .catch(() => {});
     }
 
+    const bookActions = document.querySelectorAll("[data-local-book]");
+    if (bookActions.length && ["127.0.0.1", "localhost"].includes(location.hostname)) {
+      fetch("/api/private/books")
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          for (const actions of bookActions) {
+            if (!data?.books.some((book) => book.id === actions.dataset.localBook && book.sections > 0)) continue;
+            const link = document.createElement("a");
+            link.href = "private-book.html?id=" + encodeURIComponent(actions.dataset.localBook);
+            link.textContent = "在这台电脑上阅读";
+            actions.append(link);
+          }
+        })
+        .catch(() => {});
+    }
+
     const topButton = document.querySelector("[data-back-to-top]");
     const dock = document.querySelector("[data-contact-dock]");
     const card = document.querySelector("[data-contact-card]");
     const triggers = document.querySelectorAll("[data-contact-toggle]");
 
-    if (dock && card) {      let closeTimer = 0;
+    if (dock && card) {
+      let closeTimer = 0;
       const hoverable = window.matchMedia("(hover: hover)");
       const apply = (open) => {
         dock.classList.toggle("is-open", open);

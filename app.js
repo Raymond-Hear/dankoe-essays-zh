@@ -217,6 +217,10 @@ function initHome(catalog, contentIndex, editorial, featured) {
   const tagBar = $("#topicFilters");
   const yearSelect = $("#yearFilter");
   const sortSelect = $("#sortOrder");
+  const searchIndex = new Map(articles.map((article) => [article.id, normalizeSearch([
+    article.title, article.zhTitle || "", editorial[article.id]?.summary || "",
+    ...(article.topics || []), ...(article.alternateSources || []).map((source) => source.title),
+  ].join(" "))]));
   let selectedTopic = "";
   let featuredOnly = false;
 
@@ -247,10 +251,8 @@ function initHome(catalog, contentIndex, editorial, featured) {
   function render() {
     const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
     const matches = articles.filter((article) => {
-      const searchable = normalizeSearch([article.title, article.zhTitle || "", editorial[article.id]?.summary || "",
-        ...(article.topics || []), ...(article.alternateSources || []).map((source) => source.title)].join(" "));
-      const words = searchable.split(/\s+/);
-      return terms.every((term) => term === "ai" ? words.includes(term) : searchable.includes(term))
+      const searchable = searchIndex.get(article.id);
+      return terms.every((term) => term === "ai" ? searchable.split(" ").includes("ai") : searchable.includes(term))
         && (!featuredOnly || Boolean(featured[article.id]))
         && (!selectedTopic || (article.topics || []).includes(selectedTopic))
         && (!yearSelect.value || (article.date || "").startsWith(yearSelect.value));
@@ -390,7 +392,7 @@ function renderMedia(article) {
     frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     target.appendChild(frame);
   }
-  if (Array.isArray(article.chapters) && article.chapters.length) {
+  if (audio && Array.isArray(article.chapters) && article.chapters.length) {
     const nav = document.createElement("nav");
     nav.className = "media-chapters";
     nav.setAttribute("aria-label", "音视频时间轴");
@@ -496,10 +498,10 @@ async function initArticle(catalog, contentIndex, editorial, featured, guides) {
   function renderToc(language) {
     const toc = $("#readerToc");
     const headings = [...$("#panel-" + language).querySelectorAll("h2, h3")];
+    headings.forEach((heading, index) => { heading.id = "section-" + language + "-" + (index + 1); });
     toc.hidden = headings.length < 2;
     if (toc.hidden) return;
     toc.innerHTML = '<div class="toc-inner"><p>目录</p><ol>' + headings.map((heading, index) => {
-      heading.id = "section-" + language + "-" + (index + 1);
       return '<li class="toc-level-' + heading.tagName.toLowerCase() + '"><a href="#' + heading.id + '"><span>' +
         String(index + 1).padStart(2, "0") + '</span>' + escapeHtml(heading.textContent.trim()) + '</a></li>';
     }).join("") + '</ol></div>';
@@ -514,12 +516,27 @@ async function initArticle(catalog, contentIndex, editorial, featured, guides) {
     $("#panel-en").hidden = language !== "en";
     renderToc(language);
     const url = new URL(location.href);
+    if (/^#section-(zh|en)-\d+$/.test(url.hash) && !url.hash.startsWith("#section-" + language + "-")) {
+      url.hash = "";
+    }
     if (language === "en") url.searchParams.set("lang", "en");
     else url.searchParams.delete("lang");
     history.replaceState(null, "", url);
   }
   buttons.forEach((button) => button.addEventListener("click", () => selectLanguage(button.dataset.lang)));
-  selectLanguage(new URLSearchParams(location.search).get("lang") === "en" ? "en" : "zh");
+  $(".language-tabs").addEventListener("keydown", (event) => {
+    const position = buttons.indexOf(event.target);
+    if (position < 0) return;
+    const next = { ArrowLeft: (position + buttons.length - 1) % buttons.length,
+      ArrowRight: (position + 1) % buttons.length, Home: 0, End: buttons.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    buttons[next].click();
+    buttons[next].focus();
+  });
+  const sectionLink = location.hash.match(/^#section-(zh|en)-\d+$/);
+  selectLanguage(sectionLink?.[1] || (params.get("lang") === "en" ? "en" : "zh"));
+  if (sectionLink) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   if (guide) {
     const track = $("#guideTrack");
     setupCarousel(track, guide.cards.length, $("#guidePosition"),
@@ -532,7 +549,7 @@ async function boot() {
   try {
     const [catalog, contentIndex, editorial, featured, guides] = await Promise.all([
       loadJson("data/catalog.json"), loadJson("content/index.json"), loadJson("data/editorial.json"),
-      loadJson("data/featured.json"), loadJson("data/guides.json"),
+      loadJson("data/featured.json"), document.body.dataset.page === "home" ? {} : loadJson("data/guides.json"),
     ]);
     if (document.body.dataset.page === "home") initHome(catalog, contentIndex, editorial, featured);
     else await initArticle(catalog, contentIndex, editorial, featured, guides);

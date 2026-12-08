@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-09T04:33:33+00:00",
+  "generatedAt": "2026-12-07T05:40:17+00:00",
   "sources": [
     {
       "name": "Dan Koe 官网文章目录",
@@ -19,6 +19,21 @@
     "AI"
   ],
   "articles": [
+    {
+      "id": "219c50925a3f",
+      "title": "The deep work routine that changed my life",
+      "url": "https://letters.thedankoe.com/p/the-deep-work-routine-that-changed-651",
+      "date": "2026-11-25",
+      "source": "邮件文章",
+      "topics": [
+        "专注与行动",
+        "生活设计"
+      ],
+      "access": "public",
+      "sourceDescription": "1 hour every morning",
+      "zhTitle": "改变我生活的深度工作习惯",
+      "hasGuide": false
+    },
     {
       "id": "0d100632b454",
       "title": "The most lucrative AI business to start in 2027",
@@ -447,6 +462,21 @@
       "hasGuide": true
     },
     {
+      "id": "98ffa403a2be",
+      "title": "The most important skill to learn in the next 10 years",
+      "url": "https://letters.thedankoe.com/p/the-most-important-skill-to-learn",
+      "date": "2025-11-11",
+      "source": "邮件文章",
+      "topics": [
+        "学习与思考",
+        "AI"
+      ],
+      "access": "public",
+      "sourceDescription": "why generalists win in the AI age",
+      "zhTitle": "未来十年最值得学习的技能",
+      "hasGuide": false
+    },
+    {
       "id": "5acfae3b42ae",
       "title": "How to not waste your 20s (this may sting)",
       "url": "https://letters.thedankoe.com/p/how-to-not-waste-your-20s-this-may",
@@ -543,6 +573,21 @@
       "access": "public",
       "sourceDescription": "You need to be extreme if you want a zestful life",
       "zhTitle": "为什么工作与生活的平衡可能害了你",
+      "hasGuide": false
+    },
+    {
+      "id": "ba72798100d6",
+      "title": "The death of social media (& the future of content creation)",
+      "url": "https://letters.thedankoe.com/p/social-media-keeps-getting-worse",
+      "date": "2025-09-02",
+      "source": "邮件文章",
+      "topics": [
+        "写作与内容",
+        "生活设计"
+      ],
+      "access": "public",
+      "sourceDescription": "Wtf happened?",
+      "zhTitle": "社交媒体的衰落与内容创作的未来",
       "hasGuide": false
     },
     {
@@ -955,8 +1000,8 @@
     }
   ],
   "stats": {
-    "publicTotal": 239,
-    "translated": 61,
+    "publicTotal": 240,
+    "translated": 64,
     "since": "2021"
   }
 }
