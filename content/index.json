@@ -65,7 +65,16 @@
     "0d100632b454",
     "219c50925a3f",
     "98ffa403a2be",
-    "ba72798100d6"
+    "ba72798100d6",
+    "f13dee6a5d17",
+    "ce05923bd82b",
+    "11ab61963246",
+    "ba46e862477a",
+    "2e53bacdf6dc",
+    "15877f8a891e",
+    "956d61b58fe1",
+    "a3b15ab43984",
+    "e4b0738c484d"
   ],
   "feeds": {
     "articles": "https://letters.thedankoe.com/feed",
@@ -315,6 +324,28 @@
       "audioUrl": "https://traffic.megaphone.fm/APO5520291821.mp3",
       "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Most-Important-Skill-To-Learn-In-The-Next-10-Years-e3cldme",
       "podcastEpisodeTitle": "The Most Important Skill To Learn In The Next 10 Years"
+    },
+    "f13dee6a5d17": {
+      "videoId": "CZ5WyfbXtH4",
+      "videoTitle": "The Death Of The Influencer (& The Future Of Creative Work)",
+      "audioUrl": "https://traffic.megaphone.fm/APO5078669255.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Death-Of-The-Influencer--The-Future-Of-Creative-Work-e3r1dnd",
+      "podcastEpisodeTitle": "The Death Of The Influencer (& The Future Of Creative Work)"
+    },
+    "15877f8a891e": {
+      "audioUrl": "https://traffic.megaphone.fm/APO3638820414.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/How-To-Think-Like-A-Genius-The-Map-Of-All-Knowledge-e35plb3",
+      "podcastEpisodeTitle": "How To Think Like A Genius (The Map Of All Knowledge)"
+    },
+    "956d61b58fe1": {
+      "audioUrl": "https://traffic.megaphone.fm/APO8108066924.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Most-Profitable-Niche-In-The-Creator-Economy-Right-Now-e33g1fl",
+      "podcastEpisodeTitle": "The Most Profitable Niche In The Creator Economy Right Now"
+    },
+    "e4b0738c484d": {
+      "audioUrl": "https://traffic.megaphone.fm/APO1290683876.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/Self-Discipline-Is-Easy--Actually-e378f9r",
+      "podcastEpisodeTitle": "Self-Discipline Is Easy, Actually"
     }
   },
   "releases": {
@@ -383,6 +414,15 @@
     "0d100632b454": "20261113T032441Z-5c9364e7",
     "219c50925a3f": "20261208T075953Z-d7f2ef0a",
     "98ffa403a2be": "20261208T080217Z-0e7570ee",
-    "ba72798100d6": "20261208T081108Z-12196b4d"
+    "ba72798100d6": "20261208T081108Z-12196b4d",
+    "f13dee6a5d17": "20261208T094823Z-2f822fd6",
+    "ce05923bd82b": "20261208T095231Z-c4ae27a4",
+    "11ab61963246": "20261208T095338Z-6d6b881f",
+    "ba46e862477a": "20261208T100827Z-9047f574",
+    "2e53bacdf6dc": "20261208T100848Z-68cff376",
+    "15877f8a891e": "20261208T100906Z-a7e0d14f",
+    "956d61b58fe1": "20261208T100921Z-b2f38668",
+    "a3b15ab43984": "20261208T100942Z-9883c7bb",
+    "e4b0738c484d": "20261208T100959Z-1bfdc7bc"
   }
 }
