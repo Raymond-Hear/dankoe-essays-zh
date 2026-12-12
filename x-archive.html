@@ -1,54 +1,76 @@
-<!doctype html>
-<html lang="zh-CN" class="editorial-site">
+<!DOCTYPE html>
+
+<html class="editorial-site" lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="按时间和主题浏览 Dan Koe 的短帖与串帖，中英文可切换。">
-  <title>动态归档 · Dan Koe 中文读本</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="site-ui.js?v=3a85e97a0105"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="site-ui.css?v=3a85e97a0105">
-  <link rel="stylesheet" href="x-archive.css?v=3a85e97a0105">
-  <script defer src="x-archive.js"></script>
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="按时间和主题浏览 Dan Koe 的短帖与串帖，中英文可切换。" name="description"/>
+<title>动态归档 · Dan Koe 中文读本</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="site-ui.js?v=1213c"></script>
+<script defer="" src="reading.js?v=1213c"></script>
+<link href="styles.css" rel="stylesheet"/>
+<link href="site-ui.css?v=1213c" rel="stylesheet"/>
+<link href="x-archive.css?v=1213c" rel="stylesheet"/>
+<script defer="" src="x-archive.js?v=1213c"></script>
+<link href="edition.css?v=1213c" rel="stylesheet"/>
+<link href="https://dankoe.lingfengya.cn/x-archive.html" rel="canonical"/><meta content="website" property="og:type"/><meta content="zh_CN" property="og:locale"/><meta content="Dan Koe 中文读本" property="og:site_name"/><meta content="https://dankoe.lingfengya.cn/x-archive.html" property="og:url"/><meta content="动态归档 · Dan Koe 中文读本" property="og:title"/><meta content="按时间和主题浏览 Dan Koe 的短帖与串帖，中英文可切换。" property="og:description"/><meta content="https://dankoe.lingfengya.cn/summit.webp" property="og:image"/><meta content="summary_large_image" name="twitter:card"/></head>
 <body data-page="x-archive">
-  <a class="skip-link" href="#archive-results">跳到帖子</a>
-  <header class="site-header">
-    <div class="edition-strip" aria-hidden="true"></div>
-    <div class="site-inner">
-      <a class="brand" href="./"><img class="brand-mark" src="favicon.svg" alt="" width="22" height="22">DAN KOE <span>中文读本</span></a>
-      <div class="header-actions">
-        <nav class="site-nav" aria-label="主导航"><a href="./">封面</a><a href="./#articles">文章</a><a href="x-archive.html" aria-current="page">动态归档</a><a href="books.html">书籍</a><a href="about.html">关于本站</a>
-        </nav>
-        <button class="theme-switch" data-theme-toggle type="button" aria-label="切换到夜间模式"><span class="theme-symbol" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span><span class="theme-text">夜间</span></button>
-      </div>
-    </div>
-  </header>
-  <main class="site-main x-archive">
-    <header class="archive-heading">
-      <h1>Dan Koe 的动态归档</h1>
-      <p id="archive-period"></p>
-    </header>
-    <section aria-label="浏览归档">
-      <div class="archive-controls">
-        <label><span>搜索</span><input id="archive-search" type="search" placeholder="搜索中英文正文" autocomplete="off"></label>
-        <label><span>年份</span><select id="archive-year"><option value="">全部年份</option></select></label>
-        <label><span>主题</span><select id="archive-topic"><option value="">全部主题</option></select></label>
-        <label><span>语言</span><select id="archive-language"><option value="zh" selected>中文</option><option value="en">English</option></select></label>
-      </div>
-      <div id="archive-results" tabindex="-1">
-        <p id="archive-count" role="status">正在加载归档…</p>
-        <div id="archive-list"></div>
-        <button id="archive-more" type="button" hidden>显示更多</button>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p><strong>Dan Koe 中文读本</strong><span>独立整理 · 与 Dan Koe 无官方关联</span></p>
-      <nav aria-label="页脚导航"><a href="./#articles">文章列表</a><a href="books.html">书籍</a><a href="about.html">关于本站</a><a href="about.html#sources">版权说明</a></nav>
-    </div>
-  </footer>
+<a class="skip-link" href="#archive-results">跳到帖子</a>
+<header class="site-header">
+<div class="site-inner">
+<a class="brand" href="./"><svg aria-hidden="true" class="brand-mark" viewbox="0 0 56 44"><circle cx="37" cy="11" fill="#f34018" r="9"></circle><path d="M0 40 18 10l4 7L9 40zm13 0L29 13l16 27H34l-5-10-6 10zm36 0-9-16 3-5 13 21z" fill="currentColor"></path></svg>Dan Koe<span>中文读本</span></a>
+<nav aria-label="主导航" class="site-nav" id="navigation"><a href="./">首页</a><a href="./#articles">文章</a><a aria-current="page" href="x-archive.html">动态归档</a><a href="books.html">书籍</a><a href="about.html">关于</a></nav>
+<div class="header-actions">
+<button aria-haspopup="dialog" aria-label="搜索文章" data-open="search" title="搜索文章  /" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></svg></button>
+<button aria-haspopup="dialog" aria-label="我的书签" data-open="shelf" title="我的书签" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 3h14v18l-7-4.8L5 21Z"></path></svg></button>
+<button aria-label="切换到夜间模式" class="theme-switch" data-theme-toggle="" type="button"><span aria-hidden="true" class="theme-symbol"><svg class="theme-moon" viewbox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"></path></svg><svg class="theme-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg></span><span class="theme-text">夜间</span></button>
+<button aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" id="menu" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg></button>
+</div>
+</div>
+</header>
+<main class="site-main x-archive">
+<header class="archive-heading">
+<p class="eyebrow">SHORT NOTES</p><h1>动态归档</h1>
+<p id="archive-period"></p>
+</header>
+<section aria-label="浏览归档">
+<div class="archive-controls">
+<label><span>搜索</span><input autocomplete="off" id="archive-search" placeholder="搜索中英文正文" type="search"/></label>
+<label><span>年份</span><select id="archive-year"><option value="">全部年份</option></select></label>
+<label><span>主题</span><select id="archive-topic"><option value="">全部主题</option></select></label>
+<label><span>语言</span><select id="archive-language"><option selected="" value="zh">中文</option><option value="en">English</option></select></label>
+</div>
+<div id="archive-results" tabindex="-1">
+<p id="archive-count" role="status">正在加载归档…</p>
+<div id="archive-list"></div>
+<button hidden="" id="archive-more" type="button">显示更多</button>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<p><strong>Dan Koe 中文读本</strong><span>聆风独立整理 · 与 Dan Koe 无官方关联</span></p>
+<nav aria-label="页脚导航"><a href="about.html#creator">整理者聆风</a><a href="./#articles">文章列表</a><a href="books.html">书籍</a><a href="about.html">关于本站</a><a href="about.html#sources">版权说明</a></nav>
+</div>
+</footer>
+<div class="utilities">
+<div class="contact-dock" data-contact-dock="">
+<button aria-controls="contactCard" aria-expanded="false" aria-label="个人网站、公众号二维码、即刻与邮箱" class="contact-trigger" data-contact-toggle="" type="button">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 16 16"><path d="M1.4 1.4h5v5h-5zM9.6 1.4h5v5h-5zM1.4 9.6h5v5h-5z" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M9.9 9.9h1.9v1.9H9.9zM12.8 9.9h1.8v1.8h-1.8zM9.9 12.8h1.9v1.8H9.9z" fill="currentColor"></path></svg>
+</button>
+<div aria-hidden="true" aria-label="联系方式" class="contact-card" data-contact-card="" id="contactCard" role="dialog">
+<a class="contact-site-link" href="https://lingfengya.cn/" rel="noopener noreferrer" target="_blank"><strong>聆风的个人网站</strong><span>lingfengya.cn <span aria-hidden="true">↗</span></span></a>
+<p class="contact-card-label">公众号 · 聆风Raymond</p>
+<img alt="公众号「聆风Raymond」二维码" class="contact-qr" height="220" loading="lazy" src="lingfeng-wechat-qr.jpg" width="220"/>
+<p class="contact-card-note">微信扫码关注<br/>AI 工具与内容运营的实践记录</p>
+<div class="contact-links">
+<a href="https://okjk.co/4z6Pi1" rel="noopener noreferrer" target="_blank"><span>聆风Raymond 的即刻主页</span><span aria-hidden="true">即刻</span></a>
+<a href="mailto:heylingfeng@111.com"><span>heylingfeng@111.com</span><span aria-hidden="true">邮件</span></a>
+</div>
+</div>
+</div>
+<button aria-label="回到顶部" class="back-to-top" data-back-to-top="" hidden="" title="回到顶部" type="button"><span aria-hidden="true">↑</span></button>
+</div>
 </body>
 </html>

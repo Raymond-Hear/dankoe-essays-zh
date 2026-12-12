@@ -79,6 +79,7 @@
 
   function card(entry) {
     const details = element("details", "archive-card");
+    details.id = "post-" + entry.id;
     const summary = element("summary", "archive-card-summary");
     const meta = element("span", "archive-meta");
     const date = element("time", "", dateLabel(entry.date));
@@ -149,10 +150,20 @@
         } catch {
           /* 无痕模式下不记住选择 */
         }
-        filter();
+        const opened = new Set([...list.querySelectorAll("details[open]")].map(d=>d.id));
+        list.replaceChildren(...matches.slice(0,shown).map(card));
+        for (const id of opened) document.getElementById(id).open = true;
       });
       more.addEventListener("click", showMore);
       filter();
+      const post = new URLSearchParams(location.search).get("post");
+      const index = matches.findIndex(entry=>entry.id===post);
+      if (index>=0) {
+        while (shown<=index) showMore();
+        const selected = document.getElementById("post-"+post);
+        selected.open=true;
+        requestAnimationFrame(()=>selected.scrollIntoView({behavior:"instant"}));
+      }
     } catch {
       count.textContent = "归档暂时无法加载。请通过网站地址打开，或刷新后重试。";
     }

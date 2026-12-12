@@ -1,71 +1,75 @@
-<!doctype html>
-<html lang="zh-CN" class="editorial-site">
+<!DOCTYPE html>
+
+<html class="editorial-site" lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dan Koe 中文读本：公开长文的中文精读与英文原文，同一页对照着读。">
-  <title>Dan Koe 中文读本 · 公开长文 / 中文精读 / 英文原文</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <script src="site-ui.js?v=3a85e97a0105"></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="site-ui.css?v=3a85e97a0105">
-  <script defer src="app.js?v=3a85e97a0105"></script>
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Dan Koe 中文读本：聆风整理的 Dan Koe 中英文长文、动态和书籍，从写作、专注到一人公司，按问题选读，随时回到上次读到的地方。" name="description"/>
+<title>Dan Koe 中文读本 · 公开长文 / 中文精读 / 英文原文</title>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<script src="site-ui.js?v=1213c"></script>
+<script defer="" src="reading.js?v=1213c"></script>
+<link href="styles.css" rel="stylesheet"/>
+<link href="site-ui.css?v=1213c" rel="stylesheet"/>
+<script defer="" src="app.js?v=1213c"></script>
+<link href="edition.css?v=1213c" rel="stylesheet"/>
+<link href="https://dankoe.lingfengya.cn/" rel="canonical"/><meta content="website" property="og:type"/><meta content="zh_CN" property="og:locale"/><meta content="Dan Koe 中文读本" property="og:site_name"/><meta content="https://dankoe.lingfengya.cn/" property="og:url"/><meta content="Dan Koe 中文读本 · 公开长文 / 中文精读 / 英文原文" property="og:title"/><meta content="Dan Koe 中文读本：聆风整理的 Dan Koe 中英文长文、动态和书籍，从写作、专注到一人公司，按问题选读，随时回到上次读到的地方。" property="og:description"/><meta content="https://dankoe.lingfengya.cn/summit.webp" property="og:image"/><meta content="summary_large_image" name="twitter:card"/></head>
 <body data-page="home">
-  <a class="skip-link" href="#articles">跳到文章</a>
-  <header class="site-header">
-    <div class="edition-strip" aria-hidden="true"></div>
-    <div class="site-inner"><a class="brand" href="./"><img class="brand-mark" src="favicon.svg" alt="" width="22" height="22">DAN KOE <span>中文读本</span></a><div class="header-actions"><nav class="site-nav" aria-label="主导航"><a href="./" aria-current="page">封面</a><a href="./#articles">文章</a><a href="x-archive.html">动态归档</a><a href="books.html">书籍</a><a href="about.html">关于本站</a></nav><button class="theme-switch" data-theme-toggle type="button" aria-label="切换到夜间模式"><span class="theme-symbol" aria-hidden="true"><svg class="theme-moon" viewBox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span><span class="theme-text">夜间</span></button></div></div></header>
-  <main class="site-main">
-    <h1 class="sr-only">Dan Koe 中文读本</h1>
-    <div class="front-page" aria-label="封面文章与栏目">
-      <section id="featured" class="featured-section front-column" aria-labelledby="featuredTitle" hidden>
-        <div class="featured-heading">
-          <h2 id="featuredTitle" class="section-kicker">封面推荐</h2>
-          <div class="featured-actions">
-            <span id="featuredPosition"></span>
-            <button id="featuredToggle" class="carousel-toggle" type="button" aria-label="暂停自动轮播" title="暂停自动轮播">Ⅱ</button>
-            <button id="featuredPrev" type="button" aria-label="上一篇推荐">←</button>
-            <button id="featuredNext" type="button" aria-label="下一篇推荐">→</button>
-          </div>
-        </div>
-        <div id="featuredTrack" class="featured-track" aria-label="推荐文章"></div>
-      </section>
-      <section id="frontStories" class="front-stories front-column" aria-labelledby="frontStoriesTitle" hidden>
-        <h2 id="frontStoriesTitle" class="section-kicker">精选文章</h2>
-        <div id="frontStoriesList"></div>
-        <button id="featuredFilter" class="featured-filter-link" type="button">查看全部推荐 <span aria-hidden="true">→</span></button>
-      </section>
-      <aside class="front-rail front-column" aria-label="探索站内内容">
-        <a class="archive-promo" href="x-archive.html">
-          <span class="archive-promo-label">动态归档</span>
-          <strong>浏览 Dan Koe 的短帖与串帖</strong>
-          <span class="archive-promo-link">打开归档 <span aria-hidden="true">→</span></span>
-        </a>
-        <section id="frontTopics" aria-labelledby="frontTopicsTitle" hidden>
-          <h2 id="frontTopicsTitle" class="section-kicker">按主题浏览</h2>
-          <div id="frontTopicLinks" class="topic-filters"></div>
-        </section>
-      </aside>
-    </div>
-    <section id="articles" class="library" aria-labelledby="libraryTitle"><div class="library-heading"><h2 id="libraryTitle">全部文章</h2><span id="articleCount"></span></div><div class="library-controls"><label class="search-field"><span class="sr-only">搜索文章</span><input id="searchInput" type="search" placeholder="搜索已上线文章的中英文标题" autocomplete="off"></label><label class="filter-select"><span class="sr-only">按年份筛选</span><select id="yearFilter"><option value="">全部年份</option></select></label><label class="filter-select"><span class="sr-only">排序方式</span><select id="sortOrder"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select></label></div><div id="topicFilters" class="topic-filters" aria-label="按主题筛选"></div><div id="articleList" class="article-list" aria-live="polite"><p class="loading-state">正在载入文章…</p></div></section>
-  </main>
-  <footer class="site-footer"><div class="footer-inner"><p><strong>Dan Koe 中文读本</strong><span>独立整理 · 与 Dan Koe 无官方关联</span></p><nav aria-label="页脚导航"><a href="./#articles">文章列表</a><a href="books.html">书籍</a><a href="about.html">关于本站</a><a href="about.html#sources">版权说明</a></nav></div></footer>
-  <div class="contact-dock" data-contact-dock>
-    <button class="contact-trigger" type="button" data-contact-toggle aria-expanded="false" aria-controls="contactCard" aria-label="个人网站、公众号二维码、即刻与邮箱">
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1.4 1.4h5v5h-5zM9.6 1.4h5v5h-5zM1.4 9.6h5v5h-5z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M9.9 9.9h1.9v1.9H9.9zM12.8 9.9h1.8v1.8h-1.8zM9.9 12.8h1.9v1.8H9.9z" fill="currentColor"/></svg>
-    </button>
-    <div class="contact-card" id="contactCard" data-contact-card role="dialog" aria-label="联系方式" aria-hidden="true">
-      <a class="contact-site-link" href="https://lingfengya.cn/" target="_blank" rel="noopener noreferrer"><strong>聆风的个人网站</strong><span>lingfengya.cn <span aria-hidden="true">↗</span></span></a>
-      <p class="contact-card-label">公众号 · 聆风Raymond</p>
-      <img class="contact-qr" src="lingfeng-wechat-qr.jpg" alt="公众号「聆风Raymond」二维码" width="220" height="220" loading="lazy">
-      <p class="contact-card-note">微信扫码关注<br>AI 工具与内容运营的实践记录</p>
-      <div class="contact-links">
-        <a href="https://okjk.co/4z6Pi1" target="_blank" rel="noopener noreferrer"><span>聆风Raymond 的即刻主页</span><span aria-hidden="true">即刻</span></a>
-        <a href="mailto:heylingfeng@111.com"><span>heylingfeng@111.com</span><span aria-hidden="true">邮件</span></a>
-      </div>
-    </div>
-  </div>
-  <button class="back-to-top" data-back-to-top type="button" aria-label="回到顶部" title="回到顶部" hidden><span aria-hidden="true">↑</span></button>
+<a class="skip-link" href="#articles">跳到文章</a>
+<header class="site-header">
+<div class="site-inner">
+<a class="brand" href="./"><svg aria-hidden="true" class="brand-mark" viewbox="0 0 56 44"><circle cx="37" cy="11" fill="#f34018" r="9"></circle><path d="M0 40 18 10l4 7L9 40zm13 0L29 13l16 27H34l-5-10-6 10zm36 0-9-16 3-5 13 21z" fill="currentColor"></path></svg>Dan Koe<span>中文读本</span></a>
+<nav aria-label="主导航" class="site-nav" id="navigation"><a aria-current="page" href="./">首页</a><a href="./#articles">文章</a><a href="x-archive.html">动态归档</a><a href="books.html">书籍</a><a href="about.html">关于</a></nav>
+<div class="header-actions">
+<button aria-haspopup="dialog" aria-label="搜索文章" data-open="search" title="搜索文章  /" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></svg></button>
+<button aria-haspopup="dialog" aria-label="我的书签" data-open="shelf" title="我的书签" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M5 3h14v18l-7-4.8L5 21Z"></path></svg></button>
+<button aria-label="切换到夜间模式" class="theme-switch" data-theme-toggle="" type="button"><span aria-hidden="true" class="theme-symbol"><svg class="theme-moon" viewbox="0 0 24 24"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1a9 9 0 1 0 10.2 10.2Z"></path></svg><svg class="theme-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg></span><span class="theme-text">夜间</span></button>
+<button aria-controls="navigation" aria-expanded="false" aria-label="导航菜单" id="menu" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 8h20M2 16h20"></path></svg></button>
+</div>
+</div>
+</header>
+<main class="site-main">
+<h1 class="sr-only">Dan Koe 中文读本</h1>
+<section aria-label="重点推荐" aria-roledescription="轮播" class="folio measure" hidden="" id="featured">
+<div id="featuredTrack"></div>
+<div class="folio-actions">
+<button aria-label="上一篇推荐" id="featuredPrev" type="button"></button>
+<button aria-label="下一篇推荐" id="featuredNext" type="button"></button>
+<span id="featuredPosition"></span>
+<button aria-label="暂停自动轮播" class="carousel-toggle" id="featuredToggle" title="暂停自动轮播" type="button">Ⅱ</button>
+<button id="featuredFilter" type="button">查看全部推荐 <span aria-hidden="true">↗</span></button>
+</div>
+</section>
+<section aria-labelledby="pathsTitle" class="measure" hidden="" id="paths">
+<div class="section-head"><h2 id="pathsTitle">带着问题读</h2><i lang="en">Reading Paths</i><a href="about.html#creator">聆风编选 ↗</a></div>
+<div class="path-layout"><div id="pathButtons"></div><div aria-live="polite" id="pathDetail"></div></div>
+</section>
+<aside class="measure excerpt">
+<a href="x-archive.html?post=2091152163208606086"><span>动态摘录</span>
+<blockquote>想在一个话题上把话说得清楚明白，最快的方法就是一直写，写到不再困惑为止。</blockquote>
+<cite>Dan Koe · 2026.08.22</cite></a><a href="x-archive.html">浏览动态归档 ↗</a>
+</aside>
+<section aria-labelledby="libraryTitle" class="library measure" id="articles"><div class="library-heading"><h2 id="libraryTitle">全部文章</h2><span id="articleCount" role="status"></span></div><div class="library-controls"><label class="search-field"><span class="sr-only">搜索文章</span><input autocomplete="off" id="searchInput" placeholder="搜索标题、导读或主题" type="search"/></label><label class="filter-select"><span class="sr-only">按媒介筛选</span><select id="formatFilter"><option value="">全部形式</option><option value="audio">有音频</option><option value="video">有视频</option></select></label><label class="filter-select"><span class="sr-only">按年份筛选</span><select id="yearFilter"><option value="">全部年份</option></select></label><label class="filter-select"><span class="sr-only">排序方式</span><select id="sortOrder"><option value="newest">最新优先</option><option value="oldest">最早优先</option></select></label></div>
+<div aria-label="按主题筛选" class="topic-filters" id="topicFilters"></div><div class="article-list" id="articleList"><ol class="static-index"><li><a href="read/219c50925a3f.html">改变我生活的深度工作习惯</a></li><li><a href="read/0d100632b454.html">2027 年最赚钱的 AI 生意：一个人的创意团队</a></li><li><a href="read/f13dee6a5d17.html">网红已死，体验时代到来</a></li><li><a href="read/62e06a0cb614.html">完整教程：把兴趣变成可盈利的生活方式事业</a></li><li><a href="read/fcf5ecd4bc4b.html">如何开启一段全新的生活</a></li><li><a href="read/9f12a23d9251.html">想要成功，你需要一点“不切实际”</a></li><li><a href="read/2fd39bf36809.html">一个人的生意：在 AI 时代如何创造收入</a></li><li><a href="read/d90ffe8534ce.html">数字文艺复兴正在发生</a></li><li><a href="read/5805379d0b22.html">如何减少被他人操纵的可能</a></li><li><a href="read/bae61bd5e559.html">战略思考的艺术：怎样朝真正重要的目标前进</a></li><li><a href="read/bb21cd81cbaf.html">读过的东西，要全部记住吗？</a></li><li><a href="read/eb9f15b10874.html">改变我思维状态的写作习惯</a></li><li><a href="read/ea612f9f108b.html">21 世纪最有价值的技能，也许不是 AI</a></li><li><a href="read/c8584a33de17.html">怎样培养 AI 难以替代的价值</a></li><li><a href="read/a8ea4f59cc61.html">如何把热爱学习变成一个人的事业</a></li><li><a href="read/2dc520466c73.html">在社交媒体上成长，或许没那么复杂</a></li><li><a href="read/44dd6315de78.html">把生活看作一场思维游戏</a></li><li><a href="read/d071e9c0e9f1.html">为什么你的生活会感觉不像自己的</a></li><li><a href="read/989c3298e35c.html">请多写一点真正的文章</a></li><li><a href="read/733668ddf169.html">怎样练出更强的创造力</a></li><li><a href="read/f99724fdd30a.html">2026 年，如何开始一个人的事业</a></li><li><a href="read/d0835ab41fb5.html">如何进行更高维度的战略思考</a></li><li><a href="read/bcefceb1626f.html">当工作失去意义，工作的未来会怎样</a></li><li><a href="read/8c0ec04c44db.html">如果你有多种兴趣，别浪费接下来的两三年</a></li><li><a href="read/5ca2c0170bac.html">在失去活力的互联网里如何脱颖而出</a></li><li><a href="read/3cb6d5ec272d.html">如果 2026 年从头开始，我会怎样建立一人公司</a></li><li><a href="read/c1084e59c486.html">你大约还有 24 个月学习这些技能</a></li><li><a href="read/0a5ab0a4fac5.html">如何用一天重新审视整个生活</a></li><li><a href="read/afd7744d2e60.html">每个有抱负的人都该学会这项技能</a></li><li><a href="read/c5082ae56a10.html">如何比大多数人更好地使用 AI</a></li><li><a href="read/39687aa5b458.html">如何更清楚、更有条理地表达自己</a></li><li><a href="read/98ffa403a2be.html">未来十年最值得学习的技能</a></li><li><a href="read/ce05923bd82b.html">每周工作 40 小时的问题在哪里</a></li><li><a href="read/5acfae3b42ae.html">如何不浪费你的 20 多岁</a></li><li><a href="read/2c38bd29ab39.html">用 30 天减少多巴胺刺激，重新调整生活</a></li><li><a href="read/dd51b661f7ba.html">如何练出极强的专注力</a></li><li><a href="read/c7231b141979.html">矩阵真的存在？如何摆脱它</a></li><li><a href="read/b7ae676eaeb3.html">六个月后你会变成不同的人：怎样快速精进</a></li><li><a href="read/ffc39ae7dacf.html">现在大家究竟怎么了？</a></li><li><a href="read/8f5998ab0431.html">为什么工作与生活的平衡可能害了你</a></li><li><a href="read/ba46e862477a.html">AI 正在让人变得更不擅长思考吗？</a></li><li><a href="read/ba72798100d6.html">社交媒体的衰落与内容创作的未来</a></li><li><a href="read/dcb69f80fe71.html">金钱的三个层次：如何摆脱对工资的依赖</a></li><li><a href="read/7c5fed260db8.html">HUMAN 3.0：完整知识库</a></li><li><a href="read/61583fe45d58.html">提示词：HUMAN 3.0 自我发现与类型测试</a></li><li><a href="read/7a3903c47813.html">HUMAN 3.0：一张成长地图</a></li><li><a href="read/11ab61963246.html">改变我生活的两小时晨间安排</a></li><li><a href="read/82f5799e8c37.html">12 个月改变生活的 12 条规则</a></li><li><a href="read/39ca9b94fb67.html">AI 永远无法替代真正的创作者？</a></li><li><a href="read/2e53bacdf6dc.html">用六到十二个月学会这些技能</a></li><li><a href="read/6b6bd10aa166.html">你需要的不是细分领域，而是自己的视角</a></li><li><a href="read/e4b0738c484d.html">自律，其实可以更容易</a></li><li><a href="read/922e74f0e836.html">你其实可以赚更多钱</a></li><li><a href="read/e0cc07fbb9b2.html">你大约还有 36 个月的窗口期</a></li><li><a href="read/70b0d3378c65.html">两周内学会一件事，可能吗？</a></li><li><a href="read/a3b15ab43984.html">决定你能否变富的三个选择</a></li><li><a href="read/97806468f682.html">20 到 30 岁是人生教程阶段，别浪费它</a></li><li><a href="read/15877f8a891e.html">如何像天才一样思考：知识全景图</a></li><li><a href="read/2cce566dc314.html">这一个决定，可能决定你人生的大部分走向</a></li><li><a href="read/9febf9c741f7.html">深度创作的衰落，以及如何领先一步</a></li><li><a href="read/7949a44e439f.html">如果你想快乐，试着接受当个“失败者”</a></li><li><a href="read/32dfa60f243a.html">回避冲突为什么正在破坏你的生活</a></li><li><a href="read/1ec2583f9fcf.html">你生来不是为了做游戏里的 NPC</a></li><li><a href="read/697e841a0dc1.html">如何建立比大多数人更好的个人品牌</a></li><li><a href="read/d8caf5eafa7d.html">普通人如何利用 AI 创造财富</a></li><li><a href="read/f99a8cf8f443.html">聪明的创作者如何在 2026 年赚钱</a></li><li><a href="read/521f0a06f176.html">阻碍你过上理想生活的七个坏习惯</a></li><li><a href="read/956d61b58fe1.html">创作者经济里最赚钱的细分方向</a></li><li><a href="read/a8bd4dd33494.html">每周工作 80 小时的迷思：我们为何沉迷于忙碌</a></li><li><a href="read/49ffbf4f19b4.html">AI 入门指南：用它放大其他技能</a></li><li><a href="read/91ef9912c1bd.html">如何更快实现远大的目标</a></li><li><a href="read/6bc36297f437.html">价值百万美元的产品：如何包装与营销知识</a></li><li><a href="read/e4de246bf81c.html">我如何训练自己变得更自信</a></li></ol></div></section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p><strong>Dan Koe 中文读本</strong><span>聆风独立整理 · 与 Dan Koe 无官方关联</span></p><nav aria-label="页脚导航"><a href="about.html#creator">整理者聆风</a><a href="./#articles">文章列表</a><a href="books.html">书籍</a><a href="about.html">关于本站</a><a href="about.html#sources">版权说明</a></nav></div></footer>
+<div class="utilities">
+<div class="contact-dock" data-contact-dock="">
+<button aria-controls="contactCard" aria-expanded="false" aria-label="个人网站、公众号二维码、即刻与邮箱" class="contact-trigger" data-contact-toggle="" type="button">
+<svg aria-hidden="true" focusable="false" viewbox="0 0 16 16"><path d="M1.4 1.4h5v5h-5zM9.6 1.4h5v5h-5zM1.4 9.6h5v5h-5z" fill="none" stroke="currentColor" stroke-width="1.4"></path><path d="M9.9 9.9h1.9v1.9H9.9zM12.8 9.9h1.8v1.8h-1.8zM9.9 12.8h1.9v1.8H9.9z" fill="currentColor"></path></svg>
+</button>
+<div aria-hidden="true" aria-label="联系方式" class="contact-card" data-contact-card="" id="contactCard" role="dialog">
+<a class="contact-site-link" href="https://lingfengya.cn/" rel="noopener noreferrer" target="_blank"><strong>聆风的个人网站</strong><span>lingfengya.cn <span aria-hidden="true">↗</span></span></a>
+<p class="contact-card-label">公众号 · 聆风Raymond</p>
+<img alt="公众号「聆风Raymond」二维码" class="contact-qr" height="220" loading="lazy" src="lingfeng-wechat-qr.jpg" width="220"/>
+<p class="contact-card-note">微信扫码关注<br/>AI 工具与内容运营的实践记录</p>
+<div class="contact-links">
+<a href="https://okjk.co/4z6Pi1" rel="noopener noreferrer" target="_blank"><span>聆风Raymond 的即刻主页</span><span aria-hidden="true">即刻</span></a>
+<a href="mailto:heylingfeng@111.com"><span>heylingfeng@111.com</span><span aria-hidden="true">邮件</span></a>
+</div>
+</div>
+</div>
+<button aria-label="回到顶部" class="back-to-top" data-back-to-top="" hidden="" title="回到顶部" type="button"><span aria-hidden="true">↑</span></button>
+</div>
 </body>
 </html>

@@ -1,4 +1,5 @@
 (function () {
+  document.documentElement.classList.add("waiting","js");
   const storageKey = "dan-koe-theme";
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   let saved;
@@ -90,9 +91,11 @@
 
     if (dock && card) {
       let closeTimer = 0;
+      let pinned = false;
       const hoverable = window.matchMedia("(hover: hover)");
       const apply = (open) => {
         dock.classList.toggle("is-open", open);
+        if (!open) pinned = false;
         card.setAttribute("aria-hidden", String(!open));
         triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", String(open)));
       };
@@ -106,7 +109,7 @@
       };
       const closeLater = () => {
         window.clearTimeout(closeTimer);
-        closeTimer = window.setTimeout(() => apply(false), 170);
+        if (!pinned) closeTimer = window.setTimeout(() => apply(false), 170);
       };
       dock.addEventListener("pointerenter", () => { if (hoverable.matches) openDock(); });
       dock.addEventListener("pointerleave", () => { if (hoverable.matches) closeLater(); });
@@ -120,8 +123,8 @@
         trigger.addEventListener("click", (event) => {
           event.preventDefault();
           event.stopPropagation();
-          if (dock.classList.contains("is-open")) closeDock();
-          else openDock();
+          if (pinned) closeDock();
+          else { pinned = true; openDock(); }
         });
       });
       document.addEventListener("click", (event) => {

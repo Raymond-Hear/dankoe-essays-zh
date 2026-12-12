@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dankoe.lingfengya.cn/sitemap.xml
