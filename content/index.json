@@ -74,7 +74,10 @@
     "15877f8a891e",
     "956d61b58fe1",
     "a3b15ab43984",
-    "e4b0738c484d"
+    "e4b0738c484d",
+    "f0a396f70204",
+    "b78e1a319698",
+    "97a19b9671e6"
   ],
   "feeds": {
     "articles": "https://letters.thedankoe.com/feed",
@@ -320,6 +323,11 @@
       "videoId": "zdshL1IcetU",
       "videoTitle": "The Most Lucrative AI Business To Start In 2027 (Complete Guide)"
     },
+    "219c50925a3f": {
+      "audioUrl": "https://traffic.megaphone.fm/APO3644741612.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Deep-Work-Routine-That-Changed-My-Life-1-Hour-A-Day-e3u224b",
+      "podcastEpisodeTitle": "The Deep Work Routine That Changed My Life (1 Hour A Day)"
+    },
     "98ffa403a2be": {
       "audioUrl": "https://traffic.megaphone.fm/APO5520291821.mp3",
       "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/The-Most-Important-Skill-To-Learn-In-The-Next-10-Years-e3cldme",
@@ -346,6 +354,11 @@
       "audioUrl": "https://traffic.megaphone.fm/APO1290683876.mp3",
       "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/Self-Discipline-Is-Easy--Actually-e378f9r",
       "podcastEpisodeTitle": "Self-Discipline Is Easy, Actually"
+    },
+    "97a19b9671e6": {
+      "audioUrl": "https://traffic.megaphone.fm/APO6626347686.mp3",
+      "podcastEpisodeUrl": "https://podcasters.spotify.com/pod/show/the-koe-cast/episodes/You-Need-To-Be-Extreme-If-You-Want-Your-Life-To-Change-e34sjbr",
+      "podcastEpisodeTitle": "You Need To Be Extreme If You Want Your Life To Change"
     }
   },
   "releases": {
@@ -423,6 +436,9 @@
     "15877f8a891e": "20261208T100906Z-a7e0d14f",
     "956d61b58fe1": "20261208T100921Z-b2f38668",
     "a3b15ab43984": "20261208T100942Z-9883c7bb",
-    "e4b0738c484d": "20261208T100959Z-1bfdc7bc"
+    "e4b0738c484d": "20261208T100959Z-1bfdc7bc",
+    "f0a396f70204": "20261214T030216Z-c28ff333",
+    "b78e1a319698": "20261214T030228Z-219d946d",
+    "97a19b9671e6": "20261214T030304Z-17cbe619"
   }
 }

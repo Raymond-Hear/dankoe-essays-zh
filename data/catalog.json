@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:40:17+00:00",
+  "generatedAt": "2026-12-14T02:55:40+00:00",
   "sources": [
     {
       "name": "Dan Koe 官网文章目录",
@@ -19,6 +19,20 @@
     "AI"
   ],
   "articles": [
+    {
+      "id": "f0a396f70204",
+      "title": "I’m 30. If you feel lost in your 20s, read this.",
+      "url": "https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s",
+      "date": "2026-12-13",
+      "source": "邮件文章",
+      "topics": [
+        "学习与思考"
+      ],
+      "access": "public",
+      "sourceDescription": "The secure future you’re looking for doesn’t exist anymore",
+      "zhTitle": "我 30 岁了。如果你二十多岁时感到迷茫，读读这篇文章",
+      "hasGuide": false
+    },
     {
       "id": "219c50925a3f",
       "title": "The deep work routine that changed my life",
@@ -752,6 +766,20 @@
       "hasGuide": false
     },
     {
+      "id": "b78e1a319698",
+      "title": "You're not broken, you just don't have a quest",
+      "url": "https://letters.thedankoe.com/p/youre-not-depressed-you-just-dont",
+      "date": "2025-08-05",
+      "source": "邮件文章",
+      "topics": [
+        "学习与思考"
+      ],
+      "access": "public",
+      "sourceDescription": "how to take back control of your life",
+      "zhTitle": "你不是坏掉了，只是缺少值得投入的目标",
+      "hasGuide": false
+    },
+    {
       "id": "6b6bd10aa166",
       "title": "You don’t need a niche, you need a point of view",
       "url": "https://thedankoe.com/letters/you-dont-need-a-niche-you-need-a-point-of-view/",
@@ -958,6 +986,19 @@
       "hasGuide": false
     },
     {
+      "id": "97a19b9671e6",
+      "title": "You Need To Be Extreme If You Want Your Life To Change",
+      "url": "https://thedankoe.com/letters/you-need-to-be-extreme-if-you-want-your-life-to-change/",
+      "date": "2025-06-05",
+      "source": "官网文章",
+      "topics": [
+        "生活设计"
+      ],
+      "access": "public",
+      "zhTitle": "如果想改变生活，你需要更坚定地行动",
+      "hasGuide": false
+    },
+    {
       "id": "1ec2583f9fcf",
       "title": "you weren't born to be an NPC",
       "url": "https://letters.thedankoe.com/p/main-character-energy-mce",
@@ -1128,8 +1169,8 @@
     }
   ],
   "stats": {
-    "publicTotal": 240,
-    "translated": 73,
+    "publicTotal": 241,
+    "translated": 76,
     "since": "2021"
   }
 }

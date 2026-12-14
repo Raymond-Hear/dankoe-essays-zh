@@ -167,6 +167,7 @@ html { scroll-padding-top: calc(var(--header-height) + 24px); }
 .article-row:hover { background: var(--hover); }
 .article-body { line-height: 1.88; letter-spacing: .005em; }
 .article-body p { margin: 1.25em 0; }
+.article-body img { max-width: 100%; height: auto; }
 #panel-en,
 #previewEn { font-family: Georgia, "Iowan Old Style", serif; font-size: 17px; line-height: 1.85; letter-spacing: 0; }
 .toc-inner { top: calc(var(--header-height) + 22px); max-height: calc(100dvh - var(--header-height) - 42px); }
